@@ -24,6 +24,10 @@ The API docs are auto-generated at http://localhost:8000/docs (Swagger) and http
 ```
 fastapi-claude-template/
 ├── .claude/
+│   ├── commands/
+│   │   ├── review.md
+│   │   ├── sync-readme.md
+│   │   └── test.md
 │   ├── hooks/
 │   │   ├── run_tests.py
 │   │   ├── tdd_transition.py
@@ -33,7 +37,8 @@ fastapi-claude-template/
 │   ├── __init__.py
 │   └── main.py
 ├── docs/
-│   └── design.md
+│   ├── design.md
+│   └── technical-design.md
 ├── tests/
 │   └── test_main.py
 ├── .env.example
@@ -61,12 +66,27 @@ Il hook `run_tests.py` blocca su ogni failure **a meno che** non esista il file 
 
 `.tdd-red` è gitignored. Non committarlo mai.
 
+## Struttura domain-based
+
+Se il progetto ha uno o più domini distinti (es. strava, auth, payments), crea una sottocartella per dominio in `app/` con questa struttura:
+
+```
+app/
+└── {domain}/
+    ├── __init__.py
+    ├── router.py
+    ├── schemas.py
+    ├── service.py
+    └── config.py
+```
+
 ## Regole tecniche
 
 - Usa `async def` per tutti i route handler e le dipendenze
 - Usa `Annotated[T, Depends(...)]` — non la forma legacy con default arg
 - Usa `pydantic-settings` con `BaseSettings` per leggere `.env`
 - Usa `httpx.AsyncClient` per chiamate HTTP esterne
+- Mai usare `date.today()` o `datetime.now()` senza timezone esplicito — usare sempre il timezone dell'utente o del dato sorgente
 - Non toccare mai `.env`
 
 ## Come lavorare

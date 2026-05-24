@@ -21,7 +21,11 @@ def is_relevant(file_path: str) -> bool:
     p = Path(file_path)
     if p.suffix != ".py":
         return False
-    return any(part in RELEVANT_PARENTS for part in p.parts)
+    try:
+        relative = p.relative_to(ROOT)
+    except ValueError:
+        return False
+    return any(part in RELEVANT_PARENTS for part in relative.parts)
 
 
 def main() -> None:

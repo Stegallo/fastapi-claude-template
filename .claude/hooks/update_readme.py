@@ -19,10 +19,14 @@ README = ROOT / "README.md"
 
 def is_relevant(file_path: str) -> bool:
     p = Path(file_path)
-    if str(p).endswith("pyproject.toml"):
+    try:
+        relative = p.relative_to(ROOT)
+    except ValueError:
+        return False
+    if relative == Path("pyproject.toml"):
         return True
-    # Qualsiasi file .py dentro app/
-    return p.suffix == ".py" and "app" in p.parts
+    # Qualsiasi file .py dentro app/ (solo primo livello del progetto)
+    return p.suffix == ".py" and relative.parts[0] == "app"
 
 
 def extract_endpoints(app_dir: Path) -> list[str]:
