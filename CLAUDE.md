@@ -95,3 +95,4 @@ app/
 - Prima di scrivere codice, descrivi cosa intendi fare e aspetta approvazione.
 - Se noti una contraddizione in queste istruzioni, segnalala — non interpretare.
 - Non aggiungere dipendenze senza chiedere prima.
+- Ogni nuovo endpoint deve avere almeno un test corrispondente. Non scrivere codice in `app/` senza creare il test relativo in `tests/` nello stesso task.
