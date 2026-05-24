@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+
+# uv
+uv.lock
+
+# Environment
+.env
+
+# Test & coverage
+.pytest_cache/
+.coverage
+htmlcov/
+
+# TDD flag
+.tdd-red
+
+# macOS
+.DS_Store
